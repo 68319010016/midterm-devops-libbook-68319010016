@@ -1,6 +1,6 @@
 // app.js
 // เรียกใช้ API ของ libbook-api ผ่าน fetch — CRUD เต็มรูปแบบ
-const API_BASE = "/api/books";
+const API_BASE = "http://localhost:3000/api/books";
 
 const form = document.getElementById("book-form");
 const idInput = document.getElementById("book-id");
