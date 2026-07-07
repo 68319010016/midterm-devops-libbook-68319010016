@@ -34,7 +34,7 @@ describe("validateBook", () => {
     expect(result.errors).toContain("year must be a valid positive integer");
   });
 
-  test("ไม่ผ่านเมื่อ status ไม่อยู่ในรายการที่กำหนด", () => {
+  test("ไม่ผ่าน status ไม่อยู่ในรายการที่กำหนด", () => {
     const result = validateBook({
       isbn: "978-616-00-0000-1",
       title: "Test",
