@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>libbook - ระบบบันทึกข้อมูลหนังสือห้องสมุด</title>
+  <style>
+    body { font-family: "Tahoma", sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background: #f5f5f5; color: #222; }
+    header, footer { background: #2c3e50; color: #fff; padding: 12px 20px; border-radius: 6px; margin-bottom: 20px; }
+    footer { margin-top: 30px; font-size: 0.9em; }
+    h1 { font-size: 1.4em; margin: 0 0 4px 0; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #fff; padding: 16px; border-radius: 6px; margin-bottom: 20px; }
+    form input, form select { padding: 6px; }
+    form button { grid-column: span 2; padding: 8px; background: #2c3e50; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 0.9em; }
+    th { background: #ecf0f1; }
+    button.action { margin-right: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 libbook — ระบบบันทึกข้อมูลหนังสือห้องสมุด</h1>
+    <div>จัดทำโดย: นายชนน สุทธิรักษ์ | รหัสนักศึกษา: 68319010016</div>
+  </header>
+
+  <form id="book-form">
+    <input type="hidden" id="book-id" />
+    <input type="text" id="isbn" placeholder="ISBN / เลขทะเบียน" required />
+    <input type="text" id="title" placeholder="ชื่อหนังสือ" required />
+    <input type="text" id="author" placeholder="ผู้แต่ง" required />
+    <input type="text" id="category" placeholder="หมวดหมู่" />
+    <input type="number" id="year" placeholder="ปีที่พิมพ์" />
+    <select id="status">
+      <option value="พร้อมให้ยืม">พร้อมให้ยืม</option>
+      <option value="ถูกยืม">ถูกยืม</option>
+      <option value="ชำรุด">ชำรุด</option>
+    </select>
+    <button type="submit" id="submit-btn">เพิ่มหนังสือ</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>ISBN</th><th>ชื่อหนังสือ</th><th>ผู้แต่ง</th><th>หมวดหมู่</th><th>ปี</th><th>สถานะ</th><th>จัดการ</th></tr>
+    </thead>
+    <tbody id="book-list"></tbody>
+  </table>
+
+  <footer>ระบบบันทึกข้อมูลหนังสือห้องสมุด (libbook) — นายชนน สุทธิรักษ์ — รหัสนักศึกษา 68319010016</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
